@@ -5,8 +5,11 @@ import ai.amani.flutter_amanisdk.BridgeLog
 import ai.amani.sdk.Amani
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.PendingIntent
+import android.content.Intent
 import android.graphics.Bitmap
 import android.nfc.NfcAdapter
+import android.os.Build
 import androidx.fragment.app.FragmentActivity
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.plugin.common.MethodChannel
@@ -23,6 +26,9 @@ class NFC {
     private var birthDate: String? = null
     private var expireDate: String? = null
     private var documentNo: String? = null
+
+    private val FLAG_MUTABLE = 1 shl 25
+    private val VERSION_CODES_S = 31
 
     companion object {
         // TODO: Refactor this
@@ -89,9 +95,17 @@ class NFC {
             // Drop a reader session left over from an earlier attempt, so the card is
             // always read with this attempt's MRZ values.
             nfcAdapter!!.disableReaderMode(activity)
-            // Reader mode alone delivers the tag. The former foreground dispatch pointed at this
-            // helper class (not an Activity) through a mutable PendingIntent, which could never
-            // deliver anything and only widened the attack surface.
+            val intent = Intent(activity.applicationContext, this.javaClass)
+            intent.flags = Intent.FLAG_ACTIVITY_SINGLE_TOP
+            val pendingIntent = if (Build.VERSION.SDK_INT >= VERSION_CODES_S) {
+                PendingIntent.getActivity(activity, 0, Intent(activity, javaClass)
+                        .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), FLAG_MUTABLE)
+            } else{
+                PendingIntent.getActivity(activity, 0, Intent(activity, javaClass)
+                        .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), 0)
+            }
+            val filter = arrayOf(arrayOf("android.nfc.tech.IsoDep"))
+            nfcAdapter!!.enableForegroundDispatch(activity, pendingIntent, null, filter)
             nfcAdapter!!.enableReaderMode(activity, {
                 BridgeLog.d("AmaniBridge", "[NFC] tag discovered, starting read")
                 activity.runOnUiThread {
