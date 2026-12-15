@@ -41,6 +41,10 @@ target 'Runner' do
   use_frameworks!
   use_modular_headers!
 
+  # AmaniSDK and the optional ARKit/TrueDepth pose estimation v2 add-on
+  pod 'AmaniSDK', '3.8.0'
+  pod 'AmaniPoseEstimationV2', '3.8.0'
+
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 end
 

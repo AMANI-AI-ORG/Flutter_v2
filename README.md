@@ -650,6 +650,45 @@ onPressed: () async {
           },
 ```
 
+#### Pose estimation v2 on iOS (ARKit / TrueDepth)
+
+On iOS, `start` can run the ARKit/TrueDepth based **v2** flow instead of v1. It is optional and
+iOS-only (Android is unaffected), so apps that don't need it never link ARKit.
+
+1. Add the module to your app's `ios/Podfile` (alongside `AmaniSDK`):
+
+```ruby
+pod 'AmaniPoseEstimationV2'
+```
+
+2. Activate it once at launch, e.g. in `ios/Runner/AppDelegate.swift`:
+
+```swift
+import AmaniPoseEstimationV2
+
+if #available(iOS 13.0, *) {
+  AmaniPoseEstimationV2.activate()
+}
+```
+
+3. Pick the version when starting. All v2 settings are optional:
+
+```dart
+await _amaniSDK.getPoseEstimation().start(
+  androidSettings: _androidPoseEstimationSettings,
+  iosSettings: _iosPoseEstimationSettings, // used by v1 only
+  iosVersion: PoseEstimationVersion.v2,
+  iosV2Settings: IOSPoseEstimationV2Settings(
+    turnLeft: 'Turn left',
+    progressRingColor: '00ff00',
+    preparationMessage: 'Keep your face inside the circle',
+  ),
+);
+```
+
+If the module is missing or not activated, `start` throws a `PlatformException` with code `30035`.
+Camera/TrueDepth failures are reported with code `30034`.
+
 ### NFC capture
 Due to differences in Android and iOS SDK's we had to seperate the NFC capture module. You must do a platform check and call the appropriate function.
 
