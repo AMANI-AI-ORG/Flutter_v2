@@ -16,7 +16,7 @@ Pod::Spec.new do |s|
   s.source_files = 'Classes/**/*'
   s.resources = 'Assets/**/*'
   s.dependency 'Flutter'
-  s.dependency 'AmaniSDK', "3.7.11"
+  s.dependency 'AmaniSDK', ">= 3.8.0"
   s.dependency 'AmaniSpeechVerifier', "1.0.3"
   s.platform = :ios, '13.0'
 

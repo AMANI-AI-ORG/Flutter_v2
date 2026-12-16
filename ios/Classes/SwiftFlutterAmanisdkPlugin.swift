@@ -178,6 +178,15 @@ public class SwiftFlutterAmanisdkPlugin: NSObject, FlutterPlugin {
     // Pose Estimation
     case "startPoseEstimation":
       let poseEstimation = PoseEstimation()
+      if (arguments?["iosVersion"] as? String) == "v2" {
+        guard let v2Args = arguments?["iosV2Settings"] as? String,
+              let v2Settings = try? JSONDecoder().decode(PoseEstimationV2Settings.self, from: Data(v2Args.utf8)) else {
+          result(BridgeSecurity.invalidArgument("Invalid iosV2Settings for pose estimation"))
+          return
+        }
+        poseEstimation.startV2(settings: v2Settings, result: result)
+        return
+      }
       guard let iosArgs = arguments?["iosSettings"] as? String,
             let poseEstimationSettings = try? JSONDecoder().decode(PoseEstimationSettings.self, from: Data(iosArgs.utf8)) else {
         result(BridgeSecurity.invalidArgument("Invalid iosSettings for pose estimation"))

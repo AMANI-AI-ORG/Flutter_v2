@@ -1,6 +1,6 @@
 name: flutter_amanisdk
 description: Flutter bindings for v2 SDK of Amani
-version: 2.2.5
+version: 2.3.0
 repository: https://github.com/AMANI-AI-ORG/Flutter_v2
 
 environment:

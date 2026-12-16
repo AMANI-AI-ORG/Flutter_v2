@@ -150,7 +150,7 @@ class AmaniQrSession {
           AmaniAndroidDynamicFeature.selfiePoseEstimation,
         ],
       );
-      await sdk.setUploadSource(AmaniUploadSource.password);
+      await sdk.setUploadSource(AmaniUploadSource.kyc);
       final result = await sdk.startAmaniSDKWithConfigure(
         token: data.accessToken,
         id: id,

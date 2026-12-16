@@ -1,5 +1,7 @@
 PODS:
-  - AmaniSDK (3.7.11):
+  - AmaniPoseEstimationV2 (3.8.0):
+    - AmaniSDK (= 3.8.0)
+  - AmaniSDK (3.8.0):
     - OpenSSL-Universal (= 1.1.2301)
   - AmaniSpeechVerifier (1.0.3)
   - DKImagePickerController/Core (4.3.9):
@@ -38,7 +40,7 @@ PODS:
     - Flutter
   - Flutter (1.0.0)
   - flutter_amanisdk (2.0.16):
-    - AmaniSDK (= 3.7.11)
+    - AmaniSDK (>= 3.7.11)
     - AmaniSpeechVerifier (= 1.0.3)
     - Flutter
   - mobile_scanner (7.0.0):
@@ -51,6 +53,8 @@ PODS:
   - SwiftyGif (5.4.5)
 
 DEPENDENCIES:
+  - AmaniPoseEstimationV2 (= 3.8.0)
+  - AmaniSDK (= 3.8.0)
   - file_picker (from `.symlinks/plugins/file_picker/ios`)
   - Flutter (from `Flutter`)
   - flutter_amanisdk (from `.symlinks/plugins/flutter_amanisdk/ios`)
@@ -58,14 +62,16 @@ DEPENDENCIES:
 
 SPEC REPOS:
   https://github.com/AmaniTechnologiesLtd/Mobile_SDK_Repo:
+    - AmaniPoseEstimationV2
     - AmaniSDK
     - AmaniSpeechVerifier
   https://github.com/CocoaPods/Specs:
     - DKImagePickerController
     - DKPhotoGallery
-    - OpenSSL-Universal
     - SDWebImage
     - SwiftyGif
+  trunk:
+    - OpenSSL-Universal
 
 EXTERNAL SOURCES:
   file_picker:
@@ -78,18 +84,19 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/mobile_scanner/darwin"
 
 SPEC CHECKSUMS:
-  AmaniSDK: 72e2bb8ec5352553760278ff1747d716405810e5
+  AmaniPoseEstimationV2: 3342fbffcc1359612b43392e7aaf8524628e90d7
+  AmaniSDK: fc52a15b39cbc6c0ca5f94a35ac9ceac928b6626
   AmaniSpeechVerifier: 89308bff9e04d32910c26365720cdf9ecb9e4074
   DKImagePickerController: 946cec48c7873164274ecc4624d19e3da4c1ef3c
   DKPhotoGallery: b3834fecb755ee09a593d7c9e389d8b5d6deed60
   file_picker: b159e0c068aef54932bb15dc9fd1571818edaf49
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
-  flutter_amanisdk: 0df6ef8de5d74555cba82332233dbf42d4708b3b
+  flutter_amanisdk: da6f6cd42f495633975b2147a2c42148725aafc4
   mobile_scanner: 77265f3dc8d580810e91849d4a0811a90467ed5e
   OpenSSL-Universal: ca89c20240633a77c776082ba76b7d90f992bf77
   SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
   SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4
 
-PODFILE CHECKSUM: 2015cdad02153ed515eece42823a78c20c6294e8
+PODFILE CHECKSUM: 464572b83960a28557d15bad36a1d9c322ea186e
 
 COCOAPODS: 1.16.2

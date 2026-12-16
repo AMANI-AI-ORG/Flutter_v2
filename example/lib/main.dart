@@ -11,6 +11,7 @@ import 'package:flutter_amanisdk_example/screens/nfc_home.dart';
 import 'package:flutter_amanisdk_example/screens/nfc_ios.dart';
 import 'package:flutter_amanisdk_example/screens/nfc_scan_screen.dart';
 import 'package:flutter_amanisdk_example/screens/pose_estimation.dart';
+import 'package:flutter_amanisdk_example/screens/pose_estimation_v2.dart';
 import 'package:flutter_amanisdk_example/screens/selfie.dart';
 import 'package:flutter_amanisdk_example/screens/signature.dart';
 import 'package:flutter_amanisdk_example/screens/speech_verifier.dart';
@@ -25,6 +26,7 @@ void main() {
       '/selfie': (ctx) => const SelfieScreen(),
       '/auto-selfie': (ctx) => const AutoSelfieScreen(),
       '/pose-estimation': (ctx) => const PoseEstimationScreen(),
+      '/pose-estimation-v2': (ctx) => const PoseEstimationV2Screen(),
       '/nfc': (ctx) => const NFCHome(),
       '/nfc-ios': (ctx) => const IOSNFC(),
       '/nfc-android': (ctx) => const AndroidNFC(),

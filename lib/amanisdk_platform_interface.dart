@@ -3,6 +3,7 @@ import 'package:flutter_amanisdk/common/models/android/auto_selfie_settings.dart
 import 'package:flutter_amanisdk/common/models/android/pose_estimation_settings.dart';
 import 'package:flutter_amanisdk/common/models/ios/auto_selfie_settings.dart';
 import 'package:flutter_amanisdk/common/models/ios/pose_estimation_settings.dart';
+import 'package:flutter_amanisdk/common/models/ios/pose_estimation_v2_settings.dart';
 import 'package:flutter_amanisdk/common/models/nvi_data.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'flutter_amanisdk_method_channel.dart';
@@ -181,7 +182,9 @@ abstract class AmaniSDKPlatform extends PlatformInterface {
   // PoseEstimation
   Future<dynamic> startPoseEstimation(
       {required AndroidPoseEstimationSettings androidPoseEstimationSettings,
-      required IOSPoseEstimationSettings iosPoseEstimationSettings}) {
+      required IOSPoseEstimationSettings iosPoseEstimationSettings,
+      PoseEstimationVersion iosVersion = PoseEstimationVersion.v1,
+      IOSPoseEstimationV2Settings? iosPoseEstimationV2Settings}) {
     throw UnimplementedError('startPoseEstimation() has not been implemented.');
   }
 
