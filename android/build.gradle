@@ -98,7 +98,7 @@ android {
 
 dependencies {
     compileOnly 'ai.amani.android:amani-speech-verifier:1.0.0'
-    implementation 'ai.amani.android:AmaniAi:3.23.0.1'
+    implementation 'ai.amani.android:AmaniAi:3.23.1'
 
     // The AmaniAi POM published on GitHub Maven declares these with `runtime` scope,
     // so they are not on this module's compile classpath. The plugin code uses them directly.
