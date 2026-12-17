@@ -1,15 +1,17 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_amanisdk/amani_sdk.dart';
 import 'package:flutter_amanisdk/common/models/android/pose_estimation_settings.dart';
+import 'package:flutter_amanisdk/common/models/android/pose_estimation_v2_settings.dart';
 import 'package:flutter_amanisdk/common/models/ios/pose_estimation_settings.dart';
 import 'package:flutter_amanisdk/common/models/ios/pose_estimation_v2_settings.dart';
 import 'package:flutter_amanisdk_example/screens/confim.dart';
 
-/// Pose estimation v2 (ARKit / TrueDepth) demo. iOS only: the host app must add
-/// the `AmaniPoseEstimationV2` pod and call `AmaniPoseEstimationV2.activate()`.
+/// Pose estimation v2 (360° head rotation) demo.
+///
+/// iOS needs the `AmaniPoseEstimationV2` pod plus `AmaniPoseEstimationV2.activate()`.
+/// Android needs nothing extra; Lottie animations / drawables are optional resources
+/// referenced by name from `res/raw` / `res/drawable`.
 class PoseEstimationV2Screen extends StatefulWidget {
   const PoseEstimationV2Screen({Key? key}) : super(key: key);
 
@@ -33,9 +35,28 @@ class _PoseEstimationV2ScreenState extends State<PoseEstimationV2Screen> {
     await _amaniPoseEstimation.setVideoRecording(true);
   }
 
-  // Unused by v2 on iOS, but `start` still requires them.
+  // Unused by v2, but `start` still requires them.
   final _androidSettings = AndroidPoseEstimationSettings();
   final _iosV1Settings = IOSPoseEstimationSettings();
+
+  final _androidV2Settings = AndroidPoseEstimationV2Settings(
+    faceStraight: "Look straight at the camera",
+    turnLeft: "Turn your head left",
+    turnRight: "Turn your head right",
+    faceNotInside: "Place your face inside the circle",
+    faceTooFar: "Move closer",
+    holdPhoneVertically: "Hold your phone upright",
+    keepRotating: "Keep rotating",
+    alertTitle: "Verification failed",
+    alertDescription: "Please try again",
+    alertTryAgain: "Try again",
+    progressRingColor: "#34C759",
+    overlayBackgroundColor: "#CC000000",
+    appFontColor: "#FFFFFF",
+    // Optional: ship e.g. res/raw/head_rotation_demo.json and set
+    // preparationMessage + preparationAnimation: "head_rotation_demo"
+    // to show the preparation screen.
+  );
 
   final _iosV2Settings = IOSPoseEstimationV2Settings(
     lookStraight: "Look straight",
@@ -71,6 +92,8 @@ class _PoseEstimationV2ScreenState extends State<PoseEstimationV2Screen> {
         iosSettings: _iosV1Settings,
         iosVersion: PoseEstimationVersion.v2,
         iosV2Settings: _iosV2Settings,
+        androidVersion: PoseEstimationVersion.v2,
+        androidV2Settings: _androidV2Settings,
       );
       if (!mounted) return;
       Navigator.pushNamed(context, ConfirmScreenState.routeName,
@@ -95,23 +118,18 @@ class _PoseEstimationV2ScreenState extends State<PoseEstimationV2Screen> {
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Platform.isIOS
-              ? Column(mainAxisSize: MainAxisSize.min, children: [
-                  OutlinedButton(
-                    onPressed: _running ? null : _start,
-                    child: const Text('Start Pose Estimation v2'),
-                  ),
-                  if (_error != null) ...[
-                    const SizedBox(height: 16),
-                    Text(_error!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.red)),
-                  ],
-                ])
-              : const Text(
-                  "Pose estimation v2 is only available on iOS.",
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            OutlinedButton(
+              onPressed: _running ? null : _start,
+              child: const Text('Start Pose Estimation v2'),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 16),
+              Text(_error!,
                   textAlign: TextAlign.center,
-                ),
+                  style: const TextStyle(color: Colors.red)),
+            ],
+          ]),
         ),
       ),
     );

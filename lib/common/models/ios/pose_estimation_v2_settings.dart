@@ -1,8 +1,9 @@
-/// Which iOS pose estimation flow [PoseEstimation.start] runs.
+/// Which pose estimation flow [PoseEstimation.start] runs on a platform.
 ///
-/// [v2] is the ARKit/TrueDepth based flow. It lives in the optional
-/// `AmaniPoseEstimationV2` iOS module, which the host app must add to its
-/// Podfile and activate (see the README). It has no effect on Android.
+/// [v1] is the classic discrete-pose flow. [v2] is the continuous 360° head
+/// rotation flow. On iOS it is ARKit/TrueDepth based and lives in the optional
+/// `AmaniPoseEstimationV2` module, which the host app must add to its Podfile
+/// and activate (see the README).
 enum PoseEstimationVersion { v1, v2 }
 
 /// iOS-only settings for [PoseEstimationVersion.v2].

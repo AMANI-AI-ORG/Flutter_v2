@@ -650,10 +650,14 @@ onPressed: () async {
           },
 ```
 
-#### Pose estimation v2 on iOS (ARKit / TrueDepth)
+#### Pose estimation v2 (360° head rotation)
 
-On iOS, `start` can run the ARKit/TrueDepth based **v2** flow instead of v1. It is optional and
-iOS-only (Android is unaffected), so apps that don't need it never link ARKit.
+`start` can run the **v2** flow instead of v1. It is chosen per platform with `iosVersion` and
+`androidVersion` (both default to `PoseEstimationVersion.v1`).
+
+##### iOS (ARKit / TrueDepth)
+
+The iOS v2 flow is optional, so apps that don't need it never link ARKit.
 
 1. Add the module to your app's `ios/Podfile` (alongside `AmaniSDK`):
 
@@ -688,6 +692,30 @@ await _amaniSDK.getPoseEstimation().start(
 
 If the module is missing or not activated, `start` throws a `PlatformException` with code `30035`.
 Camera/TrueDepth failures are reported with code `30034`.
+
+##### Android
+
+No extra dependency is needed. Pass `androidVersion: PoseEstimationVersion.v2` and
+`androidV2Settings`:
+
+```dart
+await _amaniSDK.getPoseEstimation().start(
+  androidSettings: _androidPoseEstimationSettings, // used by v1 only
+  iosSettings: _iosPoseEstimationSettings,
+  androidVersion: PoseEstimationVersion.v2,
+  androidV2Settings: AndroidPoseEstimationV2Settings(
+    progressRingColor: '#34C759',
+    turnLeft: 'Turn your head left',
+    // Preparation screen: needs BOTH a message and a Lottie animation.
+    preparationMessage: 'Follow the head movement',
+    preparationAnimation: 'head_rotation_demo', // android/app/src/main/res/raw/head_rotation_demo.json
+  ),
+);
+```
+
+Animations and drawables are referenced by **resource name** (no extension) from your app's
+`res/raw` / `res/drawable`. Without `preparationAnimation` the preparation screen is skipped.
+Camera/flow exceptions are reported with code `30034`.
 
 ### NFC capture
 Due to differences in Android and iOS SDK's we had to seperate the NFC capture module. You must do a platform check and call the appropriate function.

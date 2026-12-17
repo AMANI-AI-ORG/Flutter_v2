@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_amanisdk/common/models/android/auto_selfie_settings.dart';
 import 'package:flutter_amanisdk/common/models/android/pose_estimation_settings.dart';
+import 'package:flutter_amanisdk/common/models/android/pose_estimation_v2_settings.dart';
 import 'package:flutter_amanisdk/common/models/ios/auto_selfie_settings.dart';
 import 'package:flutter_amanisdk/common/models/ios/pose_estimation_settings.dart';
 import 'package:flutter_amanisdk/common/models/ios/pose_estimation_v2_settings.dart';
@@ -330,12 +331,17 @@ class MethodChannelAmaniSDK extends AmaniSDKPlatform {
       {required AndroidPoseEstimationSettings androidPoseEstimationSettings,
       required IOSPoseEstimationSettings iosPoseEstimationSettings,
       PoseEstimationVersion iosVersion = PoseEstimationVersion.v1,
-      IOSPoseEstimationV2Settings? iosPoseEstimationV2Settings}) async {
+      IOSPoseEstimationV2Settings? iosPoseEstimationV2Settings,
+      PoseEstimationVersion androidVersion = PoseEstimationVersion.v1,
+      AndroidPoseEstimationV2Settings? androidPoseEstimationV2Settings}) async {
     final String androidSettingsJSON =
         jsonEncode(androidPoseEstimationSettings);
     final String iosSettingsJSON = jsonEncode(iosPoseEstimationSettings);
     final String iosV2SettingsJSON =
         jsonEncode((iosPoseEstimationV2Settings ?? IOSPoseEstimationV2Settings()).toJson());
+    final String androidV2SettingsJSON = jsonEncode(
+        (androidPoseEstimationV2Settings ?? AndroidPoseEstimationV2Settings())
+            .toJson());
     try {
       final dynamic imgData =
           await methodChannel.invokeMethod('startPoseEstimation', {
@@ -343,6 +349,8 @@ class MethodChannelAmaniSDK extends AmaniSDKPlatform {
         "iosSettings": iosSettingsJSON,
         "iosVersion": iosVersion.name,
         "iosV2Settings": iosV2SettingsJSON,
+        "androidVersion": androidVersion.name,
+        "androidV2Settings": androidV2SettingsJSON,
       });
       return imgData;
     } catch (err) {

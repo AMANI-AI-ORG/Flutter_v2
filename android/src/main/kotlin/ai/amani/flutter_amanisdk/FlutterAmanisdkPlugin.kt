@@ -6,6 +6,7 @@ import ai.amani.base.utility.AmaniVersion
 import ai.amani.flutter_amanisdk.modules.*
 import ai.amani.flutter_amanisdk.modules.config_models.AutoSelfieSettings
 import ai.amani.flutter_amanisdk.modules.config_models.PoseEstimationSettings
+import ai.amani.flutter_amanisdk.modules.config_models.PoseEstimationV2Settings
 import ai.amani.flutter_amanisdk.modules.SpeechVerifierModule
 import ai.amani.sdk.Amani
 import ai.amani.sdk.DynamicFeature
@@ -319,6 +320,15 @@ class FlutterAmanisdkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Ac
       "startPoseEstimation" -> {
         val act = fragmentActivity ?: run {
           result.error("NO_ACTIVITY", "Activity is null or not a FragmentActivity", null)
+          return
+        }
+        if (call.argument<String>("androidVersion") == "v2") {
+          val v2Json = call.argument<String>("androidV2Settings")
+          val v2Model = (if (v2Json.isNullOrBlank()) "{}" else v2Json).toObject<PoseEstimationV2Settings>() ?: run {
+            result.error("INVALID_ARGUMENT", "androidV2Settings is not valid JSON", null)
+            return
+          }
+          PoseEstimation.instance.startV2(v2Model, act, result)
           return
         }
         val androidSettings = call.argument<String>("androidSettings")

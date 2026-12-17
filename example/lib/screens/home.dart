@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -100,8 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   _moduleButton('Selfie', '/selfie'),
                   _moduleButton('Auto Selfie', '/auto-selfie'),
                   _moduleButton('Pose Estimation', '/pose-estimation'),
-                  if (Platform.isIOS)
-                    _moduleButton('Pose Estimation v2', '/pose-estimation-v2'),
+                  _moduleButton('Pose Estimation v2', '/pose-estimation-v2'),
                   _moduleButton('NFC', '/nfc'),
                   _moduleButton('Speech Verifier', '/speech-verifier'),
                   _moduleButton('Signature', '/signature'),
